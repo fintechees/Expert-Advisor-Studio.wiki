@@ -238,6 +238,41 @@ Phase (this API&#39;s scope): init | onTick | deinit</p>
 This function gets the account ID of the specific account.
 Phase (this API&#39;s scope): init | onTick | deinit</p>
 </dd>
+<dt><a href="#getCurrencyOfAccount">getCurrencyOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the currency name of the specific account.
+Phase (this API&#39;s scope): init | onTick | deinit</p>
+</dd>
+<dt><a href="#getToFixedOfAccount">getToFixedOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the tofixed of the specific account.
+Phase (this API&#39;s scope): init | onTick | deinit</p>
+</dd>
+<dt><a href="#getBalanceOfAccount">getBalanceOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the balance of the specific account.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
+<dt><a href="#getPLOfAccount">getPLOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the profit and loss statement of the specific account.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
+<dt><a href="#getEquityOfAccount">getEquityOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the equity of the specific account.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
+<dt><a href="#getMarginUsedOfAccount">getMarginUsedOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the margin used of the specific account.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
+<dt><a href="#getMarginAvailableOfAccount">getMarginAvailableOfAccount(account)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK
+This function gets the margin available of the specific account.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
 </dl>
 
 <a name="popupMessage"></a>
@@ -975,6 +1010,104 @@ Phase (this API's scope): init | onTick | deinit
 
 **Kind**: global function  
 **Returns**: <code>string</code> - account ID.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getCurrencyOfAccount"></a>
+
+## getCurrencyOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the currency name of the specific account.
+Phase (this API's scope): init | onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - currency name.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getToFixedOfAccount"></a>
+
+## getToFixedOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the tofixed of the specific account.
+Phase (this API's scope): init | onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - tofixed to round numbers.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getBalanceOfAccount"></a>
+
+## getBalanceOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the balance of the specific account.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - balance.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getPLOfAccount"></a>
+
+## getPLOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the profit and loss statement of the specific account.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - profit and loss statement.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getEquityOfAccount"></a>
+
+## getEquityOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the equity of the specific account.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - equity.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getMarginUsedOfAccount"></a>
+
+## getMarginUsedOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the margin used of the specific account.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - margin used.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| account | <code>object</code> | specific account |
+
+<a name="getMarginAvailableOfAccount"></a>
+
+## getMarginAvailableOfAccount(account) ⇒ <code>string</code>
+EA SDK
+This function gets the margin available of the specific account.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - margin available.  
 
 | Param | Type | Description |
 | --- | --- | --- |
