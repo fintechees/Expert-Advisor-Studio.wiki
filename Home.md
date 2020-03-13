@@ -273,6 +273,11 @@ Phase (this API&#39;s scope): onTick | deinit</p>
 This function gets the margin available of the specific account.
 Phase (this API&#39;s scope): onTick | deinit</p>
 </dd>
+<dt><a href="#setOptimizationResult">setOptimizationResult(context, result)</a></dt>
+<dd><p>EA SDK
+This function sets the result for the optimization.
+Phase (this API&#39;s scope): deinit</p>
+</dd>
 </dl>
 
 <a name="popupMessage"></a>
@@ -1112,4 +1117,18 @@ Phase (this API's scope): onTick | deinit
 | Param | Type | Description |
 | --- | --- | --- |
 | account | <code>object</code> | specific account |
+
+<a name="setOptimizationResult"></a>
+
+## setOptimizationResult(context, result)
+EA SDK
+This function sets the result for the optimization.
+Phase (this API's scope): deinit
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same with the name of parameter of deinitFunction |
+| result | <code>number</code> | the result for the optimization |
 
