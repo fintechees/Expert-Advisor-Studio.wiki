@@ -219,6 +219,11 @@ Phase (this API&#39;s scope): onTick | deinit</p>
 This function gets the ask of the specific symbol.
 Phase (this API&#39;s scope): onTick | deinit</p>
 </dd>
+<dt><a href="#getCurrentTick">getCurrentTick(context)</a> ⇒ <code>object</code></dt>
+<dd><p>EA SDK |
+This function gets the current tick data that triggered the onTick event.
+Phase (this API&#39;s scope): onTick | deinit</p>
+</dd>
 <dt><a href="#sendOrder">sendOrder(brokerName, accountId, symbolName, orderType, price, slippage, volume, takeProfit, stopLoss, comment, magicNumber, expiration)</a></dt>
 <dd><p>EA SDK |
 This function sends an order to the market.
@@ -341,7 +346,7 @@ This function pops up a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="popupWarningMessage"></a>
 
@@ -353,7 +358,7 @@ This function pops up a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="popupErrorMessage"></a>
 
@@ -365,7 +370,7 @@ This function pops up an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printMessage"></a>
 
@@ -377,7 +382,7 @@ This function prints a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printWarningMessage"></a>
 
@@ -389,7 +394,7 @@ This function prints a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printErrorMessage"></a>
 
@@ -401,7 +406,7 @@ This function prints an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="registerIndicator"></a>
 
@@ -987,6 +992,20 @@ Phase (this API's scope): onTick | deinit
 | accountId | <code>string</code> | - the account ID |
 | symbolName | <code>string</code> | - the symbol name |
 
+<a name="getCurrentTick"></a>
+
+## getCurrentTick(context) ⇒ <code>object</code>
+EA SDK |
+This function gets the current tick data that triggered the onTick event.
+Phase (this API's scope): onTick | deinit
+
+**Kind**: global function  
+**Returns**: <code>object</code> - the current tick data.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTickFunction |
+
 <a name="sendOrder"></a>
 
 ## sendOrder(brokerName, accountId, symbolName, orderType, price, slippage, volume, takeProfit, stopLoss, comment, magicNumber, expiration)
@@ -1336,4 +1355,3 @@ Phase (this API's scope): deinit
 | --- | --- | --- |
 | context | <code>object</code> | the name should be the same as the name of parameter of deinitFunction |
 | result | <code>number</code> | the result for the optimization |
-
