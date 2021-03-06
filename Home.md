@@ -25,7 +25,7 @@ This function prints a warning message.</p>
 <dd><p>Common Function SDK |
 This function prints an error message.</p>
 </dd>
-<dt><a href="#registerIndicator">registerIndicator(indiName, indiDesc, indicatorFunction, paramsTemplate, extParamDataInputTmpl, extParamDataOutputTmpl, whereToRenderTmpl)</a></dt>
+<dt><a href="#registerIndicator">registerIndicator(indiName, indiDesc, indicatorFunction, paramsTemplate, extParamDataInputTmpl, extParamDataOutputTmpl, whereToRenderTmpl, initFunction, deinitFunction, renderFunction)</a></dt>
 <dd><p>Indicator SDK |
 This function registers an indicator.</p>
 </dd>
@@ -57,7 +57,7 @@ This function gets the data output.</p>
 <dd><p>Indicator SDK |
 This function gets the length of the data to be calculated.</p>
 </dd>
-<dt><a href="#registerEA">registerEA(eaName, eaDesc, paramsTemplate, initFunction, deinitFunction, onTickFunction)</a></dt>
+<dt><a href="#registerEA">registerEA(eaName, eaDesc, paramsTemplate, initFunction, deinitFunction, onTickFunction, onTransactionFunction)</a></dt>
 <dd><p>EA SDK |
 This function registers an EA.</p>
 </dd>
@@ -212,17 +212,17 @@ Phase (this API&#39;s scope): init</p>
 <dt><a href="#getBid">getBid(context, brokerName, accountId, symbolName)</a> ⇒ <code>number</code></dt>
 <dd><p>EA SDK |
 This function gets the bid of the specific symbol.
-Phase (this API&#39;s scope): onTick | deinit</p>
+Phase (this API&#39;s scope): onTick</p>
 </dd>
 <dt><a href="#getAsk">getAsk(context, brokerName, accountId, symbolName)</a> ⇒ <code>number</code></dt>
 <dd><p>EA SDK |
 This function gets the ask of the specific symbol.
-Phase (this API&#39;s scope): onTick | deinit</p>
+Phase (this API&#39;s scope): onTick</p>
 </dd>
 <dt><a href="#getCurrentTick">getCurrentTick(context)</a> ⇒ <code>object</code></dt>
 <dd><p>EA SDK |
 This function gets the current tick data that triggered the onTick event.
-Phase (this API&#39;s scope): onTick | deinit</p>
+Phase (this API&#39;s scope): onTick</p>
 </dd>
 <dt><a href="#sendOrder">sendOrder(brokerName, accountId, symbolName, orderType, price, slippage, volume, takeProfit, stopLoss, comment, magicNumber, expiration)</a></dt>
 <dd><p>EA SDK |
@@ -334,6 +334,16 @@ Phase (this API&#39;s scope): onTick | deinit</p>
 This function sets the result for the optimization.
 Phase (this API&#39;s scope): deinit</p>
 </dd>
+<dt><a href="#getLatestTransId">getLatestTransId(context)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK |
+This function gets the ID of the latest transaction that triggered the onTransaction event.
+Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
+</dd>
+<dt><a href="#getLatestTransType">getLatestTransType(context)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK |
+This function gets the type of the latest transaction that triggered the onTransaction event.
+Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
+</dd>
 </dl>
 
 <a name="popupMessage"></a>
@@ -346,7 +356,7 @@ This function pops up a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="popupWarningMessage"></a>
 
@@ -358,7 +368,7 @@ This function pops up a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="popupErrorMessage"></a>
 
@@ -370,7 +380,7 @@ This function pops up an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="printMessage"></a>
 
@@ -382,7 +392,7 @@ This function prints a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="printWarningMessage"></a>
 
@@ -394,7 +404,7 @@ This function prints a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="printErrorMessage"></a>
 
@@ -406,11 +416,11 @@ This function prints an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> |
+| message | <code>string</code> | 
 
 <a name="registerIndicator"></a>
 
-## registerIndicator(indiName, indiDesc, indicatorFunction, paramsTemplate, extParamDataInputTmpl, extParamDataOutputTmpl, whereToRenderTmpl)
+## registerIndicator(indiName, indiDesc, indicatorFunction, paramsTemplate, extParamDataInputTmpl, extParamDataOutputTmpl, whereToRenderTmpl, initFunction, deinitFunction, renderFunction)
 Indicator SDK |
 This function registers an indicator.
 
@@ -425,6 +435,9 @@ This function registers an indicator.
 | extParamDataInputTmpl | <code>array</code> | - the maps of the data input of this indicator and the index 	e.g. 	[{ 		name: DATA_NAME.CLOSE, 		index: 1 	}] |
 | extParamDataOutputTmpl | <code>array</code> | - the setting for the output of this indicator 	e.g. 	[{ 		name: "x", 		visible: true, 		renderType: RENDER_TYPE.LINE, 		color: "steelblue" 	}] |
 | whereToRenderTmpl | <code>number</code> | - WHERE_TO_RENDER.CHART_WINDOW or WHERE_TO_RENDER.SEPARATE_WINDOW |
+| initFunction | <code>function</code> | - the init function of this indicator (e.g. function (context) {}) |
+| deinitFunction | <code>function</code> | - the deinit function of this indicator (e.g. function (context) {}) |
+| renderFunction | <code>function</code> | - the render function of this indicator (e.g. function (context) {}) |
 
 <a name="unregisterIndicator"></a>
 
@@ -522,7 +535,7 @@ This function gets the length of the data to be calculated.
 
 <a name="registerEA"></a>
 
-## registerEA(eaName, eaDesc, paramsTemplate, initFunction, deinitFunction, onTickFunction)
+## registerEA(eaName, eaDesc, paramsTemplate, initFunction, deinitFunction, onTickFunction, onTransactionFunction)
 EA SDK |
 This function registers an EA.
 
@@ -533,9 +546,10 @@ This function registers an EA.
 | eaName | <code>string</code> | - the name of this EA |
 | eaDesc | <code>string</code> | - the description of this EA |
 | paramsTemplate | <code>array</code> | - the parameters of this EA (the range MUST be filled with null if the type is PARAMETER.STRING) 	e.g. 	[{ 		name: "factor", 		value: 1, 		required: true, 		type: PARAMETER.NUMBER, 		range: [0, 1] 	}, 	{ 		name: "checked", 		value: true, 		required: false, 		type: PARAMETER.BOOLEAN, 		range: null 	}] |
-| initFunction | <code>function</code> | - the init function of this EA (e.g. function () {}) |
-| deinitFunction | <code>function</code> | - the deinit function of this EA (e.g. function () {}) |
+| initFunction | <code>function</code> | - the init function of this EA (e.g. function (context) {}) |
+| deinitFunction | <code>function</code> | - the deinit function of this EA (e.g. function (context) {}) |
 | onTickFunction | <code>function</code> | - the onTick function of this EA (e.g. function (context) {}) |
+| onTransactionFunction | <code>function</code> | - the onTransaction function of this EA (e.g. function (context) {}) |
 
 <a name="unregisterEA"></a>
 
@@ -963,7 +977,7 @@ Phase (this API's scope): init
 ## getBid(context, brokerName, accountId, symbolName) ⇒ <code>number</code>
 EA SDK |
 This function gets the bid of the specific symbol.
-Phase (this API's scope): onTick | deinit
+Phase (this API's scope): onTick
 
 **Kind**: global function  
 **Returns**: <code>number</code> - -- the bid.  
@@ -980,7 +994,7 @@ Phase (this API's scope): onTick | deinit
 ## getAsk(context, brokerName, accountId, symbolName) ⇒ <code>number</code>
 EA SDK |
 This function gets the ask of the specific symbol.
-Phase (this API's scope): onTick | deinit
+Phase (this API's scope): onTick
 
 **Kind**: global function  
 **Returns**: <code>number</code> - the ask.  
@@ -997,7 +1011,7 @@ Phase (this API's scope): onTick | deinit
 ## getCurrentTick(context) ⇒ <code>object</code>
 EA SDK |
 This function gets the current tick data that triggered the onTick event.
-Phase (this API's scope): onTick | deinit
+Phase (this API's scope): onTick
 
 **Kind**: global function  
 **Returns**: <code>object</code> - the current tick data.  
@@ -1355,3 +1369,32 @@ Phase (this API's scope): deinit
 | --- | --- | --- |
 | context | <code>object</code> | the name should be the same as the name of parameter of deinitFunction |
 | result | <code>number</code> | the result for the optimization |
+
+<a name="getLatestTransId"></a>
+
+## getLatestTransId(context) ⇒ <code>string</code>
+EA SDK |
+This function gets the ID of the latest transaction that triggered the onTransaction event.
+Phase (this API's scope): onTick | onTransaction | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - the ID of the latest transaction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
+
+<a name="getLatestTransType"></a>
+
+## getLatestTransType(context) ⇒ <code>string</code>
+EA SDK |
+This function gets the type of the latest transaction that triggered the onTransaction event.
+Phase (this API's scope): onTick | onTransaction | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - the type of the latest transaction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
+
