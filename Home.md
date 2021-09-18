@@ -334,6 +334,16 @@ Phase (this API&#39;s scope): onTick | deinit</p>
 This function sets the result for the optimization.
 Phase (this API&#39;s scope): deinit</p>
 </dd>
+<dt><a href="#getLatestTransBrokerName">getLatestTransBrokerName(context)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK |
+This function gets the broker name of the latest transaction that triggered the onTransaction event.
+Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
+</dd>
+<dt><a href="#getLatestTransAccountId">getLatestTransAccountId(context)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK |
+This function gets the account ID of the latest transaction that triggered the onTransaction event.
+Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
+</dd>
 <dt><a href="#getLatestTransId">getLatestTransId(context)</a> ⇒ <code>string</code></dt>
 <dd><p>EA SDK |
 This function gets the ID of the latest transaction that triggered the onTransaction event.
@@ -342,6 +352,11 @@ Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
 <dt><a href="#getLatestTransType">getLatestTransType(context)</a> ⇒ <code>string</code></dt>
 <dd><p>EA SDK |
 This function gets the type of the latest transaction that triggered the onTransaction event.
+Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
+</dd>
+<dt><a href="#getLatestTrans">getLatestTrans(context)</a> ⇒ <code>string</code></dt>
+<dd><p>EA SDK |
+This function gets the latest transaction that triggered the onTransaction event.
 Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
 </dd>
 </dl>
@@ -1370,6 +1385,34 @@ Phase (this API's scope): deinit
 | context | <code>object</code> | the name should be the same as the name of parameter of deinitFunction |
 | result | <code>number</code> | the result for the optimization |
 
+<a name="getLatestTransBrokerName"></a>
+
+## getLatestTransBrokerName(context) ⇒ <code>string</code>
+EA SDK |
+This function gets the broker name of the latest transaction that triggered the onTransaction event.
+Phase (this API's scope): onTick | onTransaction | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - the broker name of the latest transaction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
+
+<a name="getLatestTransAccountId"></a>
+
+## getLatestTransAccountId(context) ⇒ <code>string</code>
+EA SDK |
+This function gets the account ID of the latest transaction that triggered the onTransaction event.
+Phase (this API's scope): onTick | onTransaction | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - the account ID of the latest transaction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
+
 <a name="getLatestTransId"></a>
 
 ## getLatestTransId(context) ⇒ <code>string</code>
@@ -1393,6 +1436,20 @@ Phase (this API's scope): onTick | onTransaction | deinit
 
 **Kind**: global function  
 **Returns**: <code>string</code> - the type of the latest transaction.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
+
+<a name="getLatestTrans"></a>
+
+## getLatestTrans(context) ⇒ <code>string</code>
+EA SDK |
+This function gets the latest transaction that triggered the onTransaction event.
+Phase (this API's scope): onTick | onTransaction | deinit
+
+**Kind**: global function  
+**Returns**: <code>string</code> - the latest transaction.  
 
 | Param | Type | Description |
 | --- | --- | --- |
