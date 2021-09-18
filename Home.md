@@ -354,7 +354,7 @@ Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
 This function gets the type of the latest transaction that triggered the onTransaction event.
 Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
 </dd>
-<dt><a href="#getLatestTrans">getLatestTrans(context)</a> ⇒ <code>string</code></dt>
+<dt><a href="#getLatestTrans">getLatestTrans(context)</a> ⇒ <code>object</code></dt>
 <dd><p>EA SDK |
 This function gets the latest transaction that triggered the onTransaction event.
 Phase (this API&#39;s scope): onTick | onTransaction | deinit</p>
@@ -1443,13 +1443,13 @@ Phase (this API's scope): onTick | onTransaction | deinit
 
 <a name="getLatestTrans"></a>
 
-## getLatestTrans(context) ⇒ <code>string</code>
+## getLatestTrans(context) ⇒ <code>object</code>
 EA SDK |
 This function gets the latest transaction that triggered the onTransaction event.
 Phase (this API's scope): onTick | onTransaction | deinit
 
 **Kind**: global function  
-**Returns**: <code>string</code> - the latest transaction.  
+**Returns**: <code>object</code> - the latest transaction.  
 
 | Param | Type | Description |
 | --- | --- | --- |
