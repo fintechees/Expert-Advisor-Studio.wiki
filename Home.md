@@ -98,7 +98,7 @@ This function unregisters an EA.</p>
 <dt><a href="#launchEA">launchEA(eaName, params)</a></dt>
 <dd><p>EA SDK |
 This function launches the specific EA.
-Phase (this API&#39;s scope): init</p>
+Phase (this API&#39;s scope): No limitation, but please note that DO NOT call this API in the OnTick function.</p>
 </dd>
 <dt><a href="#getEAName">getEAName(context)</a> ⇒ <code>string</code></dt>
 <dd><p>EA SDK |
@@ -618,7 +618,7 @@ This function unregisters an EA.
 ## launchEA(eaName, params)
 EA SDK |
 This function launches the specific EA.
-Phase (this API's scope): init
+Phase (this API's scope): No limitation, but please note that DO NOT call this API in the OnTick function.
 
 **Kind**: global function  
 
