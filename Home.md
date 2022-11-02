@@ -1,3 +1,33 @@
+### Release Notes
+
+##### 2020.7.7 Three APIs Were Modified and Added Parameters
+
+- sendOrder
+- modifyOrder
+- closeTrade
+
+##### 2021.2.22 Added One API to Improve the Performance
+
+- getCurrentTick
+
+##### 2021.3.3 Two APIs Were Modified
+
+1. registerIndicator
+
+> We Added three parameters to this API. They are all callback functions: **OnInit**, **OnDeinit**, and **OnRender**. We added them to extend the functions in Fintechee and make our indicators much easier to manage and monitor. When you add an indicator to the chart, the "OnInit" callback function would be called. When you remove an indicator from the chart, the "OnDeinit" function would be called. After the main callback function is called, the "OnRender" function would be triggered. The "OnRender" function is very useful to add your own renderer to the platform. Our platform's renderer is based on D3js. If you are not familiar with it, you can use other alternative JS chart systems, such as ChartJS.
+And, these callback functions are new features, other platforms have no these parameters. Fortunately, this API is compatible with the older versions, so, you don't need to modify your old indicators.
+
+2. registerEA
+
+> We added one more parameter to this API, it's a callback function to receive a message when the transaction was triggered. For example, if you send an order to the backend, you don't need to block your process. Everything on our platform is ASYNC. So, you can continue to do analysis and just make this callback function available to wait for the notification from the backend. If the order is filled and a new trade is opened, then you will get notified.
+And, this callback function is a new feature, other platforms have no this parameter. Fortunately, this API is compatible with the older versions, so, you don't need to modify your old EAs.
+
+##### 2022.11.2 One API Was Added
+
+launchEA
+
+> This API helps you with batch automation. You can call this API to launch several different EAs and combine them into a workflow.
+
 ## Functions
 
 <dl>
@@ -64,6 +94,11 @@ This function registers an EA.</p>
 <dt><a href="#unregisterEA">unregisterEA(eaName)</a></dt>
 <dd><p>EA SDK |
 This function unregisters an EA.</p>
+</dd>
+<dt><a href="#launchEA">launchEA(eaName, params)</a></dt>
+<dd><p>EA SDK |
+This function launches the specific EA.
+Phase (this API&#39;s scope): init</p>
 </dd>
 <dt><a href="#getEAName">getEAName(context)</a> ⇒ <code>string</code></dt>
 <dd><p>EA SDK |
@@ -371,7 +406,7 @@ This function pops up a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="popupWarningMessage"></a>
 
@@ -383,7 +418,7 @@ This function pops up a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="popupErrorMessage"></a>
 
@@ -395,7 +430,7 @@ This function pops up an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printMessage"></a>
 
@@ -407,7 +442,7 @@ This function prints a message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printWarningMessage"></a>
 
@@ -419,7 +454,7 @@ This function prints a warning message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="printErrorMessage"></a>
 
@@ -431,7 +466,7 @@ This function prints an error message.
 
 | Param | Type |
 | --- | --- |
-| message | <code>string</code> | 
+| message | <code>string</code> |
 
 <a name="registerIndicator"></a>
 
@@ -577,6 +612,20 @@ This function unregisters an EA.
 | Param | Type | Description |
 | --- | --- | --- |
 | eaName | <code>string</code> | - the name of this EA |
+
+<a name="launchEA"></a>
+
+## launchEA(eaName, params)
+EA SDK |
+This function launches the specific EA.
+Phase (this API's scope): init
+
+**Kind**: global function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| eaName | <code>string</code> | - the name of the specific EA |
+| params | <code>array</code> | - the parameters of the specific EA  e.g.  [{    name: "param1",    value: 666  }] |
 
 <a name="getEAName"></a>
 
@@ -1454,4 +1503,3 @@ Phase (this API's scope): onTick | onTransaction | deinit
 | Param | Type | Description |
 | --- | --- | --- |
 | context | <code>object</code> | the name should be the same as the name of the parameter of the onTransactionFunction |
-
